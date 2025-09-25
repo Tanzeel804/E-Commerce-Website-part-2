@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanzeel's Store | E-Commerce & Portfolio</title>
+  <!-- Bootstrap 5.3 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #1e293b 0%, #6366f1 100%);
+      --secondary-gradient: linear-gradient(135deg, #6366f1 0%, #1e293b 100%);
+      --dark-bg: #18181b;
+      --light-bg: #f3f4f6;
+      --card-lift: 0 -8px 24px rgba(99, 102, 241, 0.15);
+    }
+
+    body {
+      background: var(--primary-gradient);
+      min-height: 100vh;
+      color: #f3f4f6;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    .dark-mode {
+      background: var(--dark-bg);
+      color: #f3f4f6;
+    }
+
+    .light-mode {
+      background: var(--light-bg);
+      color: #18181b;
+    }
+
+    .navbar {
+      background: var(--secondary-gradient);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.15);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-anim {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #6366f1, #1e293b, #6366f1);
+      margin-right: 10px;
+      animation: spin 2s linear infinite;
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .nav-link,
+    .dropdown-item {
+      color: #f3f4f6 !important;
+      font-weight: 500;
+    }
+
+    .nav-link.active {
+      color: #ffd700 !important;
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      font-size: 1.3rem;
+      margin-right: 1rem;
+    }
+
+    .cart-icon {
+      position: relative;
+      font-size: 1.5rem;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #ffd700;
+      color: #18181b;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      font-weight: bold;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: linear-gradient(120deg, #6366f1 0%, #1e293b 100%);
+      position: relative;
+    }
+
+    .hero-bg-anim {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: linear-gradient(120deg, #6366f1 0%, #1e293b 100%);
+      animation: gradientMove 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes gradientMove {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .typewriter {
+      font-size: 2.5rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ffd700, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(90deg, #6366f1, #ffd700);
+      color: #18181b;
+      font-weight: bold;
+      border: none;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
+    }
+
+    .btn-gradient:hover {
+      background: linear-gradient(90deg, #ffd700, #6366f1);
+      color: #18181b;
+    }
+
+    .product-section {
+      padding: 3rem 0 2rem 0;
+    }
+
+    .category-title {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      color: #ffd700;
+    }
+
+    .product-card {
+      background: #23272f;
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.10);
+      transition: transform 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: var(--card-lift);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 1rem 1rem 0 0;
+    }
+
+    .star {
+      color: #ffd700;
+    }
+
+    .modal-content {
+      background: #23272f;
+      color: #f3f4f6;
+    }
+
+    .carousel-inner img {
+      max-height: 300px;
+      object-fit: cover;
+    }
+
+    .profile-section {
+      padding: 3rem 0;
+    }
+
+    .profile-card {
+      background: #23272f;
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.10);
+      padding: 2rem;
+      color: #f3f4f6;
+    }
+
+    .profile-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #6366f1;
+    }
+
+    .badge-skill {
+      background: linear-gradient(90deg, #6366f1, #ffd700);
+      color: #18181b;
+      font-weight: 500;
+      margin-right: 0.5rem;
+    }
+
+    .terms-section {
+      padding: 2rem 0;
+    }
+
+    .terms-card {
+      background: #23272f;
+      border-radius: 1rem;
+      max-height: 350px;
+      overflow-y: auto;
+      padding: 2rem;
+      color: #f3f4f6;
+    }
+
+    .feedback-section {
+      padding: 3rem 0;
+    }
+
+    .feedback-card {
+      background: #23272f;
+      border-radius: 1rem;
+      padding: 2rem;
+      color: #f3f4f6;
+    }
+
+    .star-rating .fa-star {
+      cursor: pointer;
+      color: #ffd700;
+      font-size: 1.5rem;
+    }
+
+    .offcanvas-cart {
+      background: #23272f;
+      color: #f3f4f6;
+    }
+
+    .footer {
+      background: var(--secondary-gradient);
+      color: #f3f4f6;
+      padding: 1.5rem 0 1rem 0;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .social-icons a {
+      color: #ffd700;
+      margin: 0 8px;
+      font-size: 1.3rem;
+    }
+
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 999;
+      background: linear-gradient(90deg, #6366f1, #ffd700);
+      color: #18181b;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
+    }
+
+    .scroll-top-btn.show {
+      display: flex;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar-brand {
+        font-size: 1.2rem;
+      }
+
+      .typewriter {
+        font-size: 1.5rem;
+      }
+
+      .category-title {
+        font-size: 1.3rem;
+      }
+
+      .profile-card {
+        padding: 1rem;
+      }
+
+      .terms-card {
+        padding: 1rem;
+      }
+
+      .feedback-card {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#home">
+        <span class="logo-anim"></span>
+        Tanzeel's Store
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#categories-start" id="categoriesDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+            <ul class="dropdown-menu bg-dark" aria-labelledby="categoriesDropdown">
+              <li><a class="dropdown-item" href="#categories-start">Shoes</a></li>
+              <li><a class="dropdown-item" href="#categories-start">Bags</a></li>
+              <li><a class="dropdown-item" href="#categories-start">Clothes</a></li>
+              <li><a class="dropdown-item" href="#categories-start">Tech</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#my-profile-section">My Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="#terms-section">Terms</a></li>
+          <li class="nav-item"><a class="nav-link" href="#feedback-section">Feedback</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <button class="btn btn-outline-light me-2" id="searchBtn" title="Search"><i
+              class="fas fa-search"></i></button>
+          <span class="theme-toggle me-2" id="themeToggle" title="Toggle Theme"><i class="fas fa-moon"></i></span>
+          <a href="#" class="nav-link me-2" id="loginSignupBtn" title="Login/Signup"><i class="fas fa-user"></i>
+            Login/Signup</a>
+          <span class="cart-icon" id="cartBtn" title="Cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg-anim"></div>
+    <div class="hero-content">
+      <h1 class="typewriter" id="typewriter"></h1>
+      <p class="lead">Shop the latest products, explore my portfolio, and experience a modern e-commerce platform.</p>
+      <div class="mt-4">
+        <a href="#categories-start" class="btn btn-gradient btn-lg me-3">Shop Now</a>
+        <a href="#my-profile-section" class="btn btn-outline-light btn-lg">View Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="categories-start" class="product-section container">
+    <h2 class="text-center category-title">Our Products</h2>
+    <div class="row mb-4">
+      <div class="col-md-4 mb-2">
+        <input type="text" class="form-control" id="searchInput" placeholder="Search by name or brand...">
+      </div>
+      <div class="col-md-4 mb-2">
+        <select class="form-select" id="sortDropdown">
+          <option value="popular">Sort: Popular</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+      <div class="col-md-4 mb-2">
+        <select class="form-select" id="categoryDropdown">
+          <option value="all">All Categories</option>
+          <option value="shoes">Shoes</option>
+          <option value="bags">Bags</option>
+          <option value="clothes">Clothes</option>
+          <option value="tech">Tech</option>
+        </select>
+      </div>
+    </div>
+    <div id="productsContainer"></div>
+    <div id="noProductsAlert" class="alert alert-warning text-center mt-4" style="display:none;">No products found!
+    </div>
+  </section>
+
+  <!-- Product Details Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="productModalLabel">Product Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="productCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+            <div class="carousel-inner" id="carouselImages"></div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+          <div id="productDetails"></div>
+          <div class="d-flex align-items-center mt-3">
+            <label for="modalQty" class="me-2">Quantity:</label>
+            <input type="number" id="modalQty" class="form-control w-25" min="1" value="1">
+            <button class="btn btn-gradient ms-3" id="modalAddToCart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Profile Section -->
+  <section id="my-profile-section" class="profile-section container">
+    <h2 class="text-center category-title">My Profile & Portfolio</h2>
+    <div class="profile-card mx-auto" style="max-width: 600px;">
+      <div class="d-flex align-items-center mb-3">
+        <img src="./Gemini_Generated_Image_ojmfrzojmfrzojmf.png" alt="Profile Photo" class="profile-photo me-3">
+        <div>
+          <h4>Tanzeel Ahmed</h4>
+          <p class="mb-1"><i class="fas fa-map-marker-alt"></i> Lodhran, Pakistan</p>
+          <p class="mb-1"><i class="fas fa-graduation-cap"></i> BSc Software Engineering</p>
+        </div>
+      </div>
+      <p><strong>Objective:</strong> Passionate developer building modern web experiences and scalable e-commerce
+        solutions.</p>
+      <div class="mb-2">
+        <strong>Skills:</strong>
+        <span class="badge badge-skill">HTML5</span>
+        <span class="badge badge-skill">CSS3</span>
+        <span class="badge badge-skill">JavaScript</span>
+        <span class="badge badge-skill">Bootstrap</span>
+        <span class="badge badge-skill">React</span>
+        <span class="badge badge-skill">Node.js</span>
+      </div>
+      <div class="mb-2">
+        <strong>Projects:</strong>
+        <a href="https://tanzeel804.github.io/Ecommerce-site/" target="_blank" class="badge badge-skill">E-Commerce
+          Website</a>
+        <a href="https://tanzeel804.github.io/Tanzeel-Portfolio/" target="_blank" class="badge badge-skill">Portfolio
+          Website</a>
+      </div>
+      <div class="d-flex justify-content-between mt-3">
+        <button class="btn btn-gradient" id="editProfileBtn">Edit</button>
+        <a href="/cv-tanzeel.pdf" class="btn btn-outline-light" download>Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editProfileModalLabel">Edit Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editProfileForm">
+            <div class="mb-3">
+              <label for="profileName" class="form-label">Name</label>
+              <input type="text" class="form-control" id="profileName" value="Tanzeel Ahmed">
+            </div>
+            <div class="mb-3">
+              <label for="profileLocation" class="form-label">Location</label>
+              <input type="text" class="form-control" id="profileLocation" value="Karachi, Pakistan">
+            </div>
+            <div class="mb-3">
+              <label for="profileQualification" class="form-label">Qualification</label>
+              <input type="text" class="form-control" id="profileQualification" value="BSc Computer Science">
+            </div>
+            <button type="submit" class="btn btn-gradient">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms & Conditions Section -->
+  <section id="terms-section" class="terms-section container">
+    <h2 class="text-center category-title">Terms & Conditions</h2>
+    <div class="terms-card mx-auto" style="max-width: 700px;">
+      <h5>Dummy Terms & Conditions</h5>
+      <p>Welcome to Tanzeel's Store. By using this website, you agree to the following terms and conditions:</p>
+      <ul>
+        <li>All products are for demonstration purposes only.</li>
+        <li>No real transactions will be processed.</li>
+        <li>Your data is safe and not shared with third parties.</li>
+        <li>Feedback is appreciated to improve the platform.</li>
+        <li>All content is copyright &copy; Tanzeel Ahmed 2025.</li>
+      </ul>
+      <p>For any queries, contact us via the Feedback section.</p>
+    </div>
+  </section>
+
+  <!-- Feedback Section -->
+  <section id="feedback-section" class="feedback-section container">
+    <h2 class="text-center category-title">Feedback & Contact</h2>
+    <div class="feedback-card mx-auto" style="max-width: 600px;">
+      <form id="feedbackForm">
+        <div class="mb-3">
+          <label for="feedbackName" class="form-label">Name</label>
+          <input type="text" class="form-control" id="feedbackName" required>
+        </div>
+        <div class="mb-3">
+          <label for="feedbackEmail" class="form-label">Email</label>
+          <input type="email" class="form-control" id="feedbackEmail" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Star Rating</label>
+          <div class="star-rating" id="starRating">
+            <i class="fa-regular fa-star" data-value="1"></i>
+            <i class="fa-regular fa-star" data-value="2"></i>
+            <i class="fa-regular fa-star" data-value="3"></i>
+            <i class="fa-regular fa-star" data-value="4"></i>
+            <i class="fa-regular fa-star" data-value="5"></i>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="feedbackMessage" class="form-label">Message</label>
+          <textarea class="form-control" id="feedbackMessage" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-gradient">Submit Feedback</button>
+      </form>
+      <div id="feedbackSuccess" class="alert alert-success mt-3" style="display:none;">Thank you for your feedback!
+      </div>
+      <div class="mt-4">
+        <h6>Contact Details</h6>
+        <p><i class="fas fa-envelope"></i> tanzeel412@gmail.com</p>
+        <div class="social-icons">
+          <a href="https://github.com/tanzeeldev" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/tanzeeldev" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://twitter.com/tanzeeldev" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Offcanvas -->
+  <div class="offcanvas offcanvas-end offcanvas-cart" tabindex="-1" id="cartOffcanvas"
+    aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="cartOffcanvasLabel">Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="cartItemsContainer"></div>
+    <div class="px-3 pb-3">
+      <div class="d-flex justify-content-between mb-2">
+        <span><strong>Total:</strong></span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-gradient w-100 mb-2" id="checkoutBtn">Checkout</button>
+      <button class="btn btn-outline-light w-100" id="clearCartBtn">Clear Cart</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <span>&copy; 2025 <a href="#my-profile-section">Tanzeel Ahmed</a>. All rights reserved.</span>
+      <div class="social-icons mt-2">
+        <a href="https://github.com/tanzeeldev" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/tanzeeldev" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://twitter.com/tanzeeldev" target="_blank"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top-btn" id="scrollTopBtn" title="Scroll to Top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Bootstrap JS & Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // --- Typewriter Effect ---
+    const typewriterPhrases = [
+      "Discover, Shop & Explore...",
+      "Your One-Stop Shopping Destination...",
+      "Modern E-Commerce Experience...",
+      "Portfolio & Projects Showcase..."
+    ];
+    let twIndex = 0, twChar = 0, twDeleting = false;
+    function typeWriter() {
+      const el = document.getElementById('typewriter');
+      const phrase = typewriterPhrases[twIndex];
+      if (!twDeleting && twChar < phrase.length) {
+        el.textContent = phrase.substring(0, ++twChar);
+        setTimeout(typeWriter, 80);
+      } else if (twDeleting && twChar > 0) {
+        el.textContent = phrase.substring(0, --twChar);
+        setTimeout(typeWriter, 40);
+      } else {
+        if (!twDeleting) {
+          twDeleting = true;
+          setTimeout(typeWriter, 1200);
+        } else {
+          twDeleting = false;
+          twIndex = (twIndex + 1) % typewriterPhrases.length;
+          setTimeout(typeWriter, 400);
+        }
+      }
+    }
+    document.addEventListener('DOMContentLoaded', typeWriter);
+
+    // --- Dummy Products Data ---
+    const products = [
+
+      // Bags (4 only)
+      { id: 2, name: "Classic Backpack", brand: "Adidas", description: "Stylish and spacious.", price: 60, rating: 4.2, category: "bags", images: ["https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80"] },
+      { id: 7, name: "Leather Handbag", brand: "Gucci", description: "Elegant design.", price: 300, rating: 4.7, category: "bags", images: ["https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=400&q=80"] },
+      { id: 11, name: "Travel Duffel", brand: "Samsonite", description: "Spacious and sturdy.", price: 85, rating: 4.3, category: "bags", images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"] },
+      { id: 15, name: "Mini Crossbody", brand: "Coach", description: "Compact and chic.", price: 75, rating: 4.2, category: "bags", images: ["https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80"] },
+
+      // Clothes (4 only)
+      { id: 4, name: "Denim Jacket", brand: "Levi's", description: "Trendy and durable.", price: 80, rating: 4.3, category: "clothes", images: ["https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80"] },
+      { id: 8, name: "Graphic T-Shirt", brand: "Zara", description: "Soft cotton fabric.", price: 35, rating: 4.0, category: "clothes", images: ["https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80"] },
+      { id: 12, name: "Slim Fit Jeans", brand: "Diesel", description: "Modern style.", price: 60, rating: 4.1, category: "clothes", images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"] },
+      { id: 16, name: "Hoodie", brand: "H&M", description: "Warm and cozy.", price: 40, rating: 4.3, category: "clothes", images: ["https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=400&q=80"] },
+
+      // Tech (4 only, with real images)
+      { id: 3, name: "Smart Watch", brand: "Apple", description: "Track your fitness.", price: 250, rating: 4.8, category: "tech", images: ["https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=400&q=80"] },
+      { id: 5, name: "Wireless Earbuds", brand: "Samsung", description: "High quality sound.", price: 90, rating: 4.6, category: "tech", images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80"] },
+      { id: 9, name: "Bluetooth Speaker", brand: "JBL", description: "Powerful sound.", price: 70, rating: 4.4, category: "tech", images: ["https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80"] },
+      { id: 13, name: "Fitness Tracker", brand: "Fitbit", description: "Monitor your health.", price: 130, rating: 4.5, category: "tech", images: ["https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80"] }
+    ];
+
+    // --- Product Rendering Logic ---
+    let filteredProducts = [...products];
+    let selectedCategory = 'all';
+    let sortType = 'popular';
+    function renderProducts() {
+      const container = document.getElementById('productsContainer');
+      container.innerHTML = '';
+      let grouped = {};
+      filteredProducts.forEach(p => {
+        if (!grouped[p.category]) grouped[p.category] = [];
+        // Only allow max 4 for bags, clothes, and tech
+        if ((p.category === 'bags' && grouped[p.category].length >= 4) ||
+          (p.category === 'clothes' && grouped[p.category].length >= 4) ||
+          (p.category === 'tech' && grouped[p.category].length >= 4)) return;
+        grouped[p.category].push(p);
+      });
+      let found = false;
+      ["bags", "clothes", "tech"].forEach(cat => {
+        if (selectedCategory !== 'all' && cat !== selectedCategory) return;
+        if (!grouped[cat] || grouped[cat].length === 0) return;
+        found = true;
+        container.innerHTML += `<h3 class='category-title'>${cat.charAt(0).toUpperCase() + cat.slice(1)}</h3><div class='row' id='cat-${cat}'></div>`;
+        const row = container.querySelector(`#cat-${cat}`);
+        grouped[cat].forEach(prod => {
+          row.innerHTML += `
+            <div class='col-md-3 mb-4'>
+              <div class='product-card h-100 d-flex flex-column'>
+                <img src='${prod.images[0]}' class='product-img' alt='${prod.name}'>
+                <div class='p-3 flex-grow-1 d-flex flex-column'>
+                  <h5>${prod.name}</h5>
+                  <span class='text-muted'>${prod.brand}</span>
+                  <div class='mb-2'>${renderStars(prod.rating)}</div>
+                  <div class='mb-2'><strong>$${prod.price}</strong></div>
+                  <button class='btn btn-gradient mt-auto' onclick='showProductModal(${prod.id})'>Add to Cart</button>
+                </div>
+              </div>
+            </div>`;
+        });
+      });
+      document.getElementById('noProductsAlert').style.display = found ? 'none' : 'block';
+    }
+    function renderStars(rating) {
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        if (rating >= i) stars += '<i class="fa-solid fa-star star"></i>';
+        else if (rating >= i - 0.5) stars += '<i class="fa-solid fa-star-half-stroke star"></i>';
+        else stars += '<i class="fa-regular fa-star star"></i>';
+      }
+      return stars;
+    }
+
+    // --- Search, Sort, Filter ---
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const val = this.value.toLowerCase();
+      filteredProducts = products.filter(p => p.name.toLowerCase().includes(val) || p.brand.toLowerCase().includes(val));
+      renderProducts();
+    });
+    document.getElementById('sortDropdown').addEventListener('change', function () {
+      sortType = this.value;
+      sortProducts();
+      renderProducts();
+    });
+    document.getElementById('categoryDropdown').addEventListener('change', function () {
+      selectedCategory = this.value;
+      renderProducts();
+    });
+    function sortProducts() {
+      if (sortType === 'low-high') filteredProducts.sort((a, b) => a.price - b.price);
+      else if (sortType === 'high-low') filteredProducts.sort((a, b) => b.price - a.price);
+      else if (sortType === 'newest') filteredProducts.sort((a, b) => b.id - a.id);
+      else filteredProducts.sort((a, b) => b.rating - a.rating);
+    }
+    // Initial render
+    document.addEventListener('DOMContentLoaded', () => {
+      sortProducts();
+      renderProducts();
+    });
+
+    // --- Product Modal Logic ---
+    let currentProduct = null;
+    function showProductModal(id) {
+      currentProduct = products.find(p => p.id === id);
+      if (!currentProduct) return;
+      document.getElementById('productModalLabel').textContent = currentProduct.name;
+      // Carousel images
+      const carousel = document.getElementById('carouselImages');
+      carousel.innerHTML = '';
+      currentProduct.images.forEach((img, idx) => {
+        carousel.innerHTML += `<div class='carousel-item${idx === 0 ? ' active' : ''}'><img src='${img}' class='d-block w-100'></div>`;
+      });
+      // Details
+      document.getElementById('productDetails').innerHTML = `
+			<p><strong>Brand:</strong> ${currentProduct.brand}</p>
+			<p><strong>Price:</strong> $${currentProduct.price}</p>
+			<p><strong>Rating:</strong> ${renderStars(currentProduct.rating)}</p>
+			<p><strong>Description:</strong> ${currentProduct.description}</p>
+		`;
+      document.getElementById('modalQty').value = 1;
+      new bootstrap.Modal(document.getElementById('productModal')).show();
+    }
+    document.getElementById('modalAddToCart').addEventListener('click', function () {
+      if (!currentProduct) return;
+      const qty = parseInt(document.getElementById('modalQty').value) || 1;
+      addToCart(currentProduct, qty);
+      bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+      showConfetti();
+    });
+
+    // --- Cart Logic ---
+    let cart = [];
+    function addToCart(product, qty) {
+      const idx = cart.findIndex(item => item.id === product.id);
+      if (idx > -1) cart[idx].qty += qty;
+      else cart.push({ ...product, qty });
+      updateCartUI();
+    }
+    function updateCartUI() {
+      document.getElementById('cartCount').textContent = cart.reduce((a, c) => a + c.qty, 0);
+      const container = document.getElementById('cartItemsContainer');
+      container.innerHTML = '';
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-center">Your cart is empty.</p>';
+        document.getElementById('cartTotal').textContent = '$0.00';
+        return;
+      }
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        container.innerHTML += `
+				<div class='d-flex align-items-center mb-3'>
+					<img src='${item.images[0]}' style='width:60px;height:40px;object-fit:cover;border-radius:8px;' class='me-2'>
+					<div class='flex-grow-1'>
+						<strong>${item.name}</strong><br>
+						<span class='text-muted'>${item.brand}</span>
+						<div>Qty: ${item.qty} | $${item.price}</div>
+					</div>
+					<button class='btn btn-sm btn-outline-light ms-2' onclick='removeFromCart(${item.id})'><i class='fas fa-trash'></i></button>
+				</div>`;
+      });
+      document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+    }
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCartUI();
+    }
+    document.getElementById('cartBtn').addEventListener('click', function () {
+      updateCartUI();
+      new bootstrap.Offcanvas(document.getElementById('cartOffcanvas')).show();
+    });
+    document.getElementById('clearCartBtn').addEventListener('click', function () {
+      cart = [];
+      updateCartUI();
+    });
+    document.getElementById('checkoutBtn').addEventListener('click', function () {
+      if (cart.length === 0) return alert('Cart is empty!');
+      alert('Checkout successful! (Demo only)');
+      cart = [];
+      updateCartUI();
+    });
+
+    // --- Confetti Animation ---
+    function showConfetti() {
+      const confetti = document.createElement('div');
+      confetti.style.position = 'fixed';
+      confetti.style.top = '0';
+      confetti.style.left = '0';
+      confetti.style.width = '100vw';
+      confetti.style.height = '100vh';
+      confetti.style.pointerEvents = 'none';
+      confetti.style.zIndex = '9999';
+      document.body.appendChild(confetti);
+      for (let i = 0; i < 80; i++) {
+        const dot = document.createElement('div');
+        dot.style.position = 'absolute';
+        dot.style.width = '10px';
+        dot.style.height = '10px';
+        dot.style.borderRadius = '50%';
+        dot.style.background = `hsl(${Math.random() * 360},80%,60%)`;
+        dot.style.left = Math.random() * 100 + 'vw';
+        dot.style.top = '-20px';
+        dot.style.opacity = '0.8';
+        dot.style.transition = 'top 1.2s cubic-bezier(.4,2,.2,1), opacity 1.2s';
+        confetti.appendChild(dot);
+        setTimeout(() => {
+          dot.style.top = Math.random() * 80 + 20 + 'vh';
+          dot.style.opacity = '0';
+        }, 50);
+      }
+      setTimeout(() => document.body.removeChild(confetti), 1400);
+    }
+
+    // --- Theme Toggle ---
+    let darkMode = true;
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      darkMode = !darkMode;
+      document.body.classList.toggle('dark-mode', darkMode);
+      document.body.classList.toggle('light-mode', !darkMode);
+      this.innerHTML = darkMode ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+    });
+    document.body.classList.add('dark-mode');
+
+    // --- Scroll to Top Button ---
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 300) scrollBtn.classList.add('show');
+      else scrollBtn.classList.remove('show');
+    });
+    scrollBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- Search Modal ---
+    document.getElementById('searchBtn').addEventListener('click', function () {
+      alert('Search modal coming soon!');
+    });
+
+    // --- Login/Signup Modal ---
+    document.getElementById('loginSignupBtn').addEventListener('click', function (e) {
+      e.preventDefault();
+      alert('Login/Signup modal coming soon!');
+    });
+
+    // --- Edit Profile Modal ---
+    document.getElementById('editProfileBtn').addEventListener('click', function () {
+      new bootstrap.Modal(document.getElementById('editProfileModal')).show();
+    });
+    document.getElementById('editProfileForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Profile updated! (Demo only)');
+      bootstrap.Modal.getInstance(document.getElementById('editProfileModal')).hide();
+    });
+
+    // --- Feedback Form Logic ---
+    let feedbackRating = 0;
+    document.querySelectorAll('#starRating .fa-star').forEach(star => {
+      star.addEventListener('click', function () {
+        feedbackRating = parseInt(this.getAttribute('data-value'));
+        document.querySelectorAll('#starRating .fa-star').forEach((s, i) => {
+          s.classList.toggle('fa-solid', i < feedbackRating);
+          s.classList.toggle('fa-regular', i >= feedbackRating);
+        });
+      });
+    });
+    document.getElementById('feedbackForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('feedbackSuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('feedbackSuccess').style.display = 'none', 3000);
+      this.reset();
+      feedbackRating = 0;
+      document.querySelectorAll('#starRating .fa-star').forEach((s) => {
+        s.classList.remove('fa-solid');
+        s.classList.add('fa-regular');
+      });
+    });
+  </script>
+</body>
+
+</html>
